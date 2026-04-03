@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Satoshi-Light.otf</string>
+		<string>Satoshi-Regular.otf</string>
+		<string>Rubik-VariableFont_wght.ttf</string>
+	</array>
+	<key>BULK_HTTP_BASE_URL</key>
+	<string>$(BULK_HTTP_BASE_URL)</string>
+	<key>BULK_WS_URL</key>
+	<string>$(BULK_WS_URL)</string>
+	<key>BULK_PASSKEY_RP</key>
+	<string>$(BULK_PASSKEY_RP)</string>
+	<key>PRIVY_APP_ID</key>
+	<string>$(PRIVY_APP_ID)</string>
+	<key>PRIVY_CLIENT_ID</key>
+	<string>$(PRIVY_CLIENT_ID)</string>
+</dict>
+</plist>

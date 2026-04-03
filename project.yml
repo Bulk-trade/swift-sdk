@@ -1,0 +1,60 @@
+name: bulkie
+options:
+  bundleIdPrefix: com.bulkie
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: 1
+    INFOPLIST_KEY_UILaunchScreen_Generation: true
+    INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+    ENABLE_USER_SCRIPT_SANDBOXING: true
+
+packages:
+  privy-ios:
+    url: https://github.com/privy-io/privy-ios
+    exactVersion: "2.8.0"
+  BulkSDK:
+    path: BulkSDK
+
+configFiles:
+  Debug: Secrets.xcconfig
+  Release: Secrets.xcconfig
+
+targets:
+  bulkie:
+    type: application
+    platform: iOS
+    sources:
+      - path: bulkie
+        excludes:
+          - "**/*.xcassets"
+          - "**/*.otf"
+          - "**/*.ttf"
+          - "**/Info.plist"
+      - path: bulkie/Resources/Assets.xcassets
+        buildPhase: resources
+      - path: bulkie/Resources/Fonts
+        buildPhase: resources
+    dependencies:
+      - package: privy-ios
+        product: Privy
+      - package: BulkSDK
+        product: BulkSDK
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: bulkie/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.bulkie.app
+        INFOPLIST_KEY_CFBundleDisplayName: bulkie
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: 1
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
